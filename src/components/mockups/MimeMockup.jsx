@@ -14,7 +14,7 @@ export default function MimeMockup() {
   useEffect(() => {
     if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 70%', once: true } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 70%', toggleActions: 'play none none none' } })
       tl.from('.mm-in', { opacity: 0, x: -20, stagger: 0.12, duration: 0.7, ease: 'power3.out' })
         .from('.mm-wire path', { strokeDashoffset: 300, duration: 1, stagger: 0.1, ease: 'power2.inOut' }, 0.3)
         .from('.mm-core', { scale: 0.6, opacity: 0, duration: 0.7, ease: 'back.out(1.6)' }, 0.8)

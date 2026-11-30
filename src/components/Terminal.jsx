@@ -14,6 +14,7 @@ import Note from './Note'
 
 const certStep = journey.find((s) => s.certs)
 const hackStep = journey.find((s) => s.when === 'Hackathon')
+const eventStep = journey.find((s) => s.events)
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 const PROMPT = 'shruti@portfolio:~$'
@@ -26,7 +27,7 @@ const COMMANDS = {
     ['  open <name>', '— open a project (try: open chiktsa)'],
     ['  skills', '— my toolkit'],
     ['  certs', '— certifications'],
-    ['  hackathon', '— HackHelix 2026'],
+    ['  hackathon', '— hackathons & challenges'],
     ['  contact', '— ways to reach me'],
     ['  github', '— open my GitHub'],
     ['  clear', '— clear the screen'],
@@ -50,8 +51,10 @@ const COMMANDS = {
           { tone: 'dim', text: 'Verify at verify.certiport.com' },
         ]
       : ['No certifications listed yet.'],
-  hackathon: () =>
-    hackStep ? [{ tone: 'accent', text: hackStep.title }, hackStep.body] : ['No hackathons listed yet.'],
+  hackathon: () => [
+    ...(hackStep ? [{ tone: 'accent', text: hackStep.title }, hackStep.body] : []),
+    ...(eventStep ? eventStep.events.map((e) => [`  ✓ ${e.name}`, `${e.org} · ${e.date}`]) : []),
+  ],
   contact: () => [
     ['  email', site.email],
     ['  linkedin', site.links.linkedin.replace('https://www.', '')],

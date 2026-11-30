@@ -22,7 +22,7 @@ export default function EventVerseMockup() {
   useEffect(() => {
     if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 72%', once: true } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 72%', toggleActions: 'play none none none' } })
       tl.from('.ev-card', { opacity: 0, x: -24, stagger: 0.12, duration: 0.7, ease: 'power3.out' })
         .from('.ev-seat', { scale: 0, duration: 0.4, stagger: { each: 0.008, from: 'center' }, ease: 'back.out(2)' }, 0.2)
         .from('.ev-pass', { yPercent: 40, opacity: 0, duration: 0.8, ease: 'expo.out' }, 0.9)

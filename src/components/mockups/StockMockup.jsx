@@ -45,7 +45,7 @@ export default function StockMockup() {
   useEffect(() => {
     if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 75%', once: true } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 75%', toggleActions: 'play none none none' } })
       tl.from('.sm-candle', { scaleY: 0, transformOrigin: '50% 50%', duration: 0.6, stagger: 0.018, ease: 'power3.out' })
         .from('.sm-ma', { strokeDashoffset: 1400, duration: 1.6, ease: 'power2.inOut' }, 0.3)
         .from('.sm-panel > *', { opacity: 0, x: 16, stagger: 0.08, duration: 0.6 }, 0.4)

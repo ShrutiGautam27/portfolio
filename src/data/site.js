@@ -27,7 +27,7 @@ export const site = {
 
   // What you're up to right now — shown in the About section. Keep it current!
   now: [
-    { label: 'Studying', value: 'B.E. CSE (AI/ML)' },
+    { label: 'Studying', value: 'B.E. CSE (AI/ML) · Chitkara University' },
     { label: 'Exploring', value: 'AI / ML' },
   ],
 

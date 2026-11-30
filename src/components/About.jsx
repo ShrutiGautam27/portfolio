@@ -10,7 +10,10 @@ import { journey } from '../data/journey'
 const numbers = [
   { n: projects.length, label: 'Projects shipped' },
   { n: journey.reduce((t, s) => t + (s.certs?.length || 0), 0), label: 'Microsoft certs' },
-  { n: journey.filter((s) => s.when === 'Hackathon').length, label: 'Hackathon' },
+  {
+    n: journey.reduce((t, s) => t + (s.when === 'Hackathon' ? 1 : 0) + (s.events?.length || 0), 0),
+    label: 'Hackathons & challenges',
+  },
 ]
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -43,7 +46,7 @@ export default function About() {
           v: target,
           duration: 1.4,
           ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
           onUpdate: () => (el.textContent = pad(Math.round(obj.v))),
         })
       })

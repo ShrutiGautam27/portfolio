@@ -9,8 +9,8 @@ export const journey = [
   {
     when: 'Foundation',
     title: 'Computer Science Engineering (AI/ML)',
-    body: 'Pursuing a B.E. in Computer Science with a specialisation in Artificial Intelligence and Machine Learning — the base everything else is built on.',
-    tags: ['B.E. CSE', 'AI/ML'],
+    body: 'Pursuing a B.E. in Computer Science with a specialisation in Artificial Intelligence and Machine Learning at Chitkara University, Punjab — the base everything else is built on.',
+    tags: ['B.E. CSE', 'AI/ML', 'Chitkara University'],
   },
   {
     when: 'Languages',
@@ -31,10 +31,30 @@ export const journey = [
     tags: ['Chiktsa', 'StockSphereS', 'MIME.ai', 'EventVerse', 'EcoTrack'],
   },
   {
-    when: 'Community',
-    title: 'Coding & development activities',
-    body: 'Taking part in coding and development activities to practise problem-solving and learn alongside other builders.',
-    tags: ['DSA', 'Practice'],
+    when: 'Competitions',
+    title: 'Hackathons & challenges on Unstop',
+    body: 'Competing in national hackathons and build challenges to practise shipping fast under real constraints.',
+    // Participation certificates — add new ones here and they show up automatically.
+    events: [
+      {
+        name: 'Catalyst — Solo AI Hackathon',
+        org: 'Makers Need More (MnM)',
+        date: 'Nov 2026',
+        href: './certificates/catalyst-ai-hackathon.png',
+      },
+      {
+        name: 'One Who Codes 2026 — A Portfolio Challenge',
+        org: 'Acadable',
+        date: 'Nov 2026',
+        href: './certificates/one-who-codes-2026.png',
+      },
+      {
+        name: 'BuildLab 2026',
+        org: 'Frontend Arena',
+        date: 'Nov 2026',
+        href: './certificates/buildlab-2026.png',
+      },
+    ],
   },
   {
     when: 'Hackathon',

@@ -60,7 +60,7 @@ export function initReveals(root = document) {
         ease: 'expo.out',
         stagger: Number(el.dataset.splitStagger || 0.06),
         delay: Number(el.dataset.delay || 0),
-        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+        scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none none' },
       })
     })
 
@@ -71,7 +71,7 @@ export function initReveals(root = document) {
         duration: 1,
         ease: 'power3.out',
         delay: Number(el.dataset.delay || 0),
-        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        scrollTrigger: { trigger: el, start: 'top 90%', toggleActions: 'play none none none' },
       })
     })
 
@@ -83,7 +83,7 @@ export function initReveals(root = document) {
           clipPath: 'inset(0% 0% 0% 0%)',
           duration: 1.4,
           ease: 'expo.inOut',
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' },
         }
       )
     })
@@ -92,7 +92,7 @@ export function initReveals(root = document) {
     root.querySelectorAll('[data-note]').forEach((el) => {
       const tl = gsap.timeline({
         delay: Number(el.dataset.delay || 0),
-        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+        scrollTrigger: { trigger: el, start: 'top 92%', toggleActions: 'play none none none' },
       })
       tl.fromTo(el, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' })
       const path = el.querySelector('.note__arrow path')
@@ -110,7 +110,7 @@ export function initReveals(root = document) {
           duration: 0.9,
           ease: 'power3.out',
           stagger: 0.08,
-          scrollTrigger: { trigger: group, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: group, start: 'top 85%', toggleActions: 'play none none none' },
         }
       )
     })

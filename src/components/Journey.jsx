@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, Trophy } from 'lucide-react'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion'
 import { journey } from '../data/journey'
 import Split from './Split'
@@ -87,6 +87,34 @@ export default function Journey() {
                 <a className="cert__verify mono step__link" href={s.link.href} target="_blank" rel="noreferrer">
                   {s.link.label} ↗
                 </a>
+              )}
+              {s.events && (
+                <ul className="step__certs">
+                  {s.events.map((ev) => (
+                    <li key={ev.name} className="cert">
+                      <span className="cert__badge cert__badge--event" aria-hidden="true">
+                        <Trophy size={20} strokeWidth={1.75} />
+                      </span>
+                      <span className="cert__text">
+                        <b>{ev.name}</b>
+                        <span className="mono">
+                          {ev.org} · {ev.date} · Participation
+                        </span>
+                      </span>
+                      {ev.href && (
+                        <a
+                          className="cert__verify mono"
+                          href={ev.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`View ${ev.name} certificate (opens in new tab)`}
+                        >
+                          View certificate
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
               )}
               {s.certs && (
                 <ul className="step__certs">

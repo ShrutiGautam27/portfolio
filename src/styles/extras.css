@@ -324,3 +324,7 @@
 .numbers dd {
   order: -1;
 }
+.cert__badge--event {
+  color: var(--ink);
+  background: var(--accent);
+}

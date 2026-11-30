@@ -10,7 +10,7 @@ export default function Skills() {
     <section id="toolkit" className="skills on-paper" aria-labelledby="skills-title">
       <div className="wrap">
         <header className="skills__head grid">
-          <p className="label skills__label">§ 03 — Toolkit</p>
+          <p className="label skills__label">§ 04 — Toolkit</p>
           <Split
             as="h2"
             id="skills-title"

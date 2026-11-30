@@ -5,10 +5,10 @@ import { site } from '../data/site'
 
 const links = [
   { href: '#about', label: 'About', n: '01' },
-  { href: '#work', label: 'Work', n: '02' },
-  { href: '#toolkit', label: 'Toolkit', n: '03' },
-  { href: '#journey', label: 'Journey', n: '04' },
-  { href: '#terminal', label: 'Terminal', n: '05' },
+  { href: '#terminal', label: 'Terminal', n: '02' },
+  { href: '#work', label: 'Work', n: '03' },
+  { href: '#toolkit', label: 'Toolkit', n: '04' },
+  { href: '#journey', label: 'Journey', n: '05' },
   { href: '#contact', label: 'Contact', n: '06' },
 ]
 
@@ -53,7 +53,7 @@ export default function Nav() {
       const y = window.scrollY
       // tuck the bar away while reading downward, bring it back on any upward scroll
       if (Math.abs(y - lastY) > 6) {
-        setHidden(y > lastY && y > 400)
+        setHidden(false) // keep the navbar visible at all times
         lastY = y
       }
       const max = document.documentElement.scrollHeight - window.innerHeight

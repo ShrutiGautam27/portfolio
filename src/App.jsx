@@ -38,10 +38,10 @@ export default function App() {
         <Hero />
         <About />
         <Ticker />
+        <Terminal />
         <Projects />
         <Skills />
         <Journey />
-        <Terminal />
         <GitHub />
       </main>
       <Contact />

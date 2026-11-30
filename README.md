@@ -42,7 +42,6 @@ All content lives in `src/data/` — you shouldn't need to touch components to u
 ### Placeholders waiting for real info
 
 - **Certification names** — list them in the Microsoft certifications entry in `src/data/journey.js`.
-- **EcoTrack links** — it isn't on GitHub yet; once it is, add `github` (and `live`) under its `links` in `src/data/projects.js`.
 - **Journey** — the last entry (`open: true`) is an empty slot; add new milestones above it.
 
 ### Project screenshots

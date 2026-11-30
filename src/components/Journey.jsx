@@ -41,7 +41,7 @@ export default function Journey() {
     <section id="journey" className="journey on-ink" ref={ref} aria-labelledby="journey-title">
       <div className="wrap grid journey__grid">
         <div className="journey__aside">
-          <p className="label">§ 04 — Journey</p>
+          <p className="label">§ 05 — Journey</p>
           <Split
             as="h2"
             id="journey-title"

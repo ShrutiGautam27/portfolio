@@ -169,7 +169,7 @@ export default function Terminal() {
     <section id="terminal" className="term on-paper" aria-labelledby="term-title">
       <div className="wrap grid term__grid">
         <div className="term__aside">
-          <p className="label">§ 05 — Ask my terminal</p>
+          <p className="label">§ 02 — Ask my terminal</p>
           <Split
             as="h2"
             id="term-title"

@@ -32,7 +32,7 @@ export default function Projects() {
   return (
     <section id="work" className={`work work--${theme}`} ref={ref} aria-labelledby="work-title">
       <header className="work__intro wrap grid" data-theme="ink">
-        <p className="label work__label">§ 02 — Selected work</p>
+        <p className="label work__label">§ 03 — Selected work</p>
         <h2 className="work__title display" id="work-title">
           <Split text="Things I’ve" />
           <span className="work__title-row">

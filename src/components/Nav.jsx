@@ -8,7 +8,8 @@ const links = [
   { href: '#work', label: 'Work', n: '02' },
   { href: '#toolkit', label: 'Toolkit', n: '03' },
   { href: '#journey', label: 'Journey', n: '04' },
-  { href: '#contact', label: 'Contact', n: '05' },
+  { href: '#terminal', label: 'Terminal', n: '05' },
+  { href: '#contact', label: 'Contact', n: '06' },
 ]
 
 export default function Nav() {

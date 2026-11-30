@@ -25,7 +25,7 @@ export default function Contact() {
   return (
     <footer id="contact" className="contact on-ink" aria-labelledby="contact-title">
       <div className="wrap">
-        <p className="label">§ 06 — Contact</p>
+        <p className="label">§ 07 — Contact</p>
 
         <Split
           as="h2"

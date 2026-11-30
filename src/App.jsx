@@ -9,6 +9,8 @@ import Projects from './components/Projects'
 import Skills from './components/Skills'
 import Journey from './components/Journey'
 import GitHub from './components/GitHub'
+import Terminal from './components/Terminal'
+import BackToTop from './components/BackToTop'
 import Contact from './components/Contact'
 
 export default function App() {
@@ -39,9 +41,11 @@ export default function App() {
         <Projects />
         <Skills />
         <Journey />
+        <Terminal />
         <GitHub />
       </main>
       <Contact />
+      <BackToTop />
     </>
   )
 }

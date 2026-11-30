@@ -3,6 +3,16 @@ import { gsap, prefersReducedMotion } from '../lib/motion'
 import { highlights, site } from '../data/site'
 import Split from './Split'
 import Note from './Note'
+import { projects } from '../data/projects'
+import { journey } from '../data/journey'
+
+// Real totals, counted from the data files — they update themselves.
+const numbers = [
+  { n: projects.length, label: 'Projects shipped' },
+  { n: journey.reduce((t, s) => t + (s.certs?.length || 0), 0), label: 'Microsoft certs' },
+  { n: journey.filter((s) => s.when === 'Hackathon').length, label: 'Hackathon' },
+]
+const pad = (n) => String(n).padStart(2, '0')
 
 const manifesto =
   'I’m a computer science student fascinated by how technology works — and how it could work better for people. I spend my time on software development, AI and machine learning, and building digital experiences that feel meaningful to use. I don’t have everything figured out yet. That’s the fun part.'
@@ -24,6 +34,19 @@ export default function About() {
           scrollTrigger: { trigger: '.about__manifesto', start: 'top 80%', end: 'bottom 50%', scrub: 0.6 },
         }
       )
+      // count up when the numbers scroll into view
+      gsap.utils.toArray('.numbers dd').forEach((el) => {
+        const target = Number(el.dataset.n)
+        const obj = { v: 0 }
+        el.textContent = pad(0)
+        gsap.to(obj, {
+          v: target,
+          duration: 1.4,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+          onUpdate: () => (el.textContent = pad(Math.round(obj.v))),
+        })
+      })
       gsap.to('.about__dial', {
         rotate: 220,
         ease: 'none',
@@ -68,6 +91,15 @@ export default function About() {
               ))}
             </dl>
           </div>
+
+          <dl className="numbers">
+            {numbers.map((x) => (
+              <div key={x.label}>
+                <dt className="mono">{x.label}</dt>
+                <dd data-n={x.n}>{pad(x.n)}</dd>
+              </div>
+            ))}
+          </dl>
         </aside>
 
         <div className="about__main">

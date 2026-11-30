@@ -14,6 +14,23 @@ const LANG_COLORS = {
   C: '#6b6b6b',
 }
 
+const timeAgo = (iso) => {
+  const s = (Date.now() - new Date(iso).getTime()) / 1000
+  const units = [
+    ['year', 31536000],
+    ['month', 2592000],
+    ['week', 604800],
+    ['day', 86400],
+    ['hour', 3600],
+    ['minute', 60],
+  ]
+  for (const [u, sec] of units) {
+    const n = Math.floor(s / sec)
+    if (n >= 1) return `${n} ${u}${n > 1 ? 's' : ''} ago`
+  }
+  return 'just now'
+}
+
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
 
 /** Live public repositories straight from the GitHub API — nothing invented. */
@@ -21,17 +38,31 @@ export default function GitHub() {
   const [repos, setRepos] = useState(null) // null = loading, [] = none/failed
   const [failed, setFailed] = useState(false)
   const [chartOk, setChartOk] = useState(true)
+  const [stats, setStats] = useState(null)
 
   useEffect(() => {
     const ctrl = new AbortController()
-    fetch(`https://api.github.com/users/${site.githubUser}/repos?sort=updated&per_page=12`, {
-      signal: ctrl.signal,
-      headers: { Accept: 'application/vnd.github+json' },
-    })
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((data) => {
+    const opts = { signal: ctrl.signal, headers: { Accept: 'application/vnd.github+json' } }
+    const get = (url) => fetch(url, opts).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    Promise.all([
+      get(`https://api.github.com/users/${site.githubUser}/repos?sort=pushed&per_page=100`),
+      get(`https://api.github.com/users/${site.githubUser}`),
+    ])
+      .then(([data, user]) => {
         const hidden = (site.hiddenRepos || []).map((n) => n.toLowerCase())
-        setRepos(data.filter((r) => !r.fork && !hidden.includes(r.name.toLowerCase())).slice(0, 6))
+        const own = data.filter((r) => !r.fork)
+        setRepos(own.filter((r) => !hidden.includes(r.name.toLowerCase())).slice(0, 6))
+        // live stats — all computed from GitHub's own data
+        const langs = {}
+        own.forEach((r) => r.language && (langs[r.language] = (langs[r.language] || 0) + 1))
+        const topLang = Object.entries(langs).sort((a, b) => b[1] - a[1])[0]?.[0]
+        const lastPush = own.map((r) => r.pushed_at).sort().pop()
+        setStats({
+          repos: user.public_repos,
+          lastPush: lastPush ? timeAgo(lastPush) : '—',
+          topLang: topLang || '—',
+          since: new Date(user.created_at).getFullYear(),
+        })
       })
       .catch((e) => {
         if (e?.name === 'AbortError') return
@@ -45,7 +76,7 @@ export default function GitHub() {
     <section id="code" className="code on-paper" aria-labelledby="code-title">
       <div className="wrap grid code__grid">
         <div className="code__aside">
-          <p className="label">§ 05 — In public</p>
+          <p className="label">§ 06 — In public</p>
           <Split
             as="h2"
             id="code-title"
@@ -77,6 +108,26 @@ export default function GitHub() {
         </div>
 
         <div className="code__main">
+          {stats && (
+            <dl className="gh-stats">
+              <div className="gh-stat">
+                <dt className="mono gh-stat__label">Public repos</dt>
+                <dd className="gh-stat__value">{stats.repos}</dd>
+              </div>
+              <div className="gh-stat">
+                <dt className="mono gh-stat__label">Last push</dt>
+                <dd className="gh-stat__value is-small">{stats.lastPush}</dd>
+              </div>
+              <div className="gh-stat">
+                <dt className="mono gh-stat__label">Top language</dt>
+                <dd className="gh-stat__value is-small">{stats.topLang}</dd>
+              </div>
+              <div className="gh-stat">
+                <dt className="mono gh-stat__label">On GitHub since</dt>
+                <dd className="gh-stat__value">{stats.since}</dd>
+              </div>
+            </dl>
+          )}
           <div className="code__bar mono">
             <span>Recent repositories</span>
             <span className="code__live">

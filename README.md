@@ -53,7 +53,7 @@ Real screenshots live in `public/shots/` and are referenced by each project's `s
 | `stocksphere.jpg` | Live site — shrutigautam27.github.io/StockSphereS |
 | `mime-output.jpg` | MIME.ai repo (`backend/images/signs-rendered.png`), resized |
 | `eventverse.jpg` | EventVerse running locally — Discover page |
-| `ecotrack.jpg` | EcoTrack running locally with its built-in sample dataset — Analytics page |
+| `ecotrack.jpg` | Live site — shrutigautam27.github.io/EcoTrack, with its sample data loaded |
 
 To replace one, drop a new 1440×900 image in `public/shots/` with the same name. If a project has no `shot`, the
 illustrated mockup (`mockup` field) is shown instead.
